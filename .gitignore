@@ -1,0 +1,21 @@
+Filtering & Aggregation
+2️⃣ Filtering examples
+You can practice just like with sales data:
+# Movies rated higher than 8.0
+high_rated = df[df['Rating'] > 8.0]
+
+# Movies released after 2010
+recent_movies = df[df['Year'] > 2010]
+
+# Select only Title and Rating columns
+selected = df[['Title','Rating']]
+3️⃣ Aggregation examples
+3️⃣ Aggregation examples
+# Average rating per Genre
+avg_rating = df.groupby('Genre')['Rating'].mean()
+
+# Count of movies per Director
+movie_count = df.groupby('Director')['Title'].count()
+
+# Multiple aggregations per Genre
+genre_summary = df.groupby('Genre').agg({'Rating':'mean', 'Votes':'sum'})
